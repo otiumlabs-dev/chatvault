@@ -3,7 +3,7 @@
 
   const POLAR_API_BASE = "https://api.polar.sh/v1/customer-portal/license-keys";
   const POLAR_ORG_ID = "033308bb-adee-45e5-99de-4b7a898a1c81";
-  const CHECKOUT_URL = "";
+  const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_fcKQWUTjLGLJG0MYIQqnKEGh5pXZXz3Pjmw682mfxUV";
   const FREE_PRO_TRIAL_LIMIT = 3;
 
   function normalizeKey(raw) {

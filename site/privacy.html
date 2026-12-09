@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ChatVault</title>
+    <link rel="canonical" href="https://chatvault-site.pages.dev/privacy.html" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="/" class="brand">
+          <span class="brand-badge" aria-hidden="true"></span>
+          <span>ChatVault</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/#demo">Live Demo</a>
+          <a href="/#pricing">Pricing</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container privacy-doc">
+      <h1>ChatVault Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 9, 2026</p>
+
+      <h2>1. 100% Local Conversation Processing</h2>
+      <p>
+        ChatVault exports your ChatGPT, Claude, and Google Gemini conversations directly inside your local Chrome browser. All HTML-to-Markdown conversion, YAML frontmatter generation, code block extraction, and JSON formatting run strictly on your device.
+      </p>
+
+      <h2>2. Zero Collection of Chat Content</h2>
+      <p>
+        ChatVault does <strong>not</strong> collect, transmit, sell, log, or store your prompts, AI responses, conversation titles, or page URLs on any external server.
+      </p>
+
+      <h2>3. Local Storage Only</h2>
+      <p>
+        Trial export counts, local PM insights, and optional Pro license status are stored solely in <code>chrome.storage.local</code> inside your browser and never leave your device.
+      </p>
+
+      <h2>4. Permissions Explained</h2>
+      <ul>
+        <li><code>activeTab</code>: Grants temporary read access to the currently active tab only when you click the ChatVault extension icon.</li>
+        <li><code>scripting</code>: Injects ChatVault's local Markdown parser on-demand into the active ChatGPT, Claude, or Gemini tab upon popup open.</li>
+        <li><code>storage</code>: Stores local usage counts, local analytics counters, and optional Pro license metadata inside <code>chrome.storage.local</code>.</li>
+      </ul>
+
+      <h2>5. Optional Pro License Verification</h2>
+      <p>
+        If you purchase ChatVault Pro and manually enter a license key inside the extension, ChatVault sends only the license key string, our public Polar organization ID, and an anonymous browser activation label to Polar.sh (<code>https://api.polar.sh/v1/customer-portal/license-keys/*</code>) to verify or deactivate your license. No conversation text or browsing data is ever transmitted.
+      </p>
+
+      <h2>6. Chrome Web Store Limited Use Compliance</h2>
+      <p>
+        ChatVault's use of information received from browser APIs adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements. ChatVault never sells user data, never uses data for advertising, and never uses conversation data to train AI models.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>Questions about this policy can be sent to Otium Labs at <a href="mailto:otiumlabs.dev@gmail.com">otiumlabs.dev@gmail.com</a>.</p>
+    </main>
+  </body>
+</html>
