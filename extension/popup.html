@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatVault</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo-dot" aria-hidden="true"></div>
+          <div>
+            <h1>ChatVault</h1>
+            <p class="subtitle" id="platform-badge">Detecting page...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-pro-pill" class="pro-pill" type="button" title="Pro License">FREE</button>
+          <button id="btn-insights" class="icon-btn" type="button" title="Local PM Insights">📊</button>
+        </div>
+      </header>
+
+      <section id="main-view">
+        <div class="title-card">
+          <div class="title-label">ACTIVE CONVERSATION</div>
+          <div id="conv-title" class="conv-title">Open ChatGPT, Claude, or Gemini</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-val" id="stat-messages">0</span>
+            <span class="stat-label">Messages</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val" id="stat-code">0</span>
+            <span class="stat-label">Code blocks</span>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="assistant-only" />
+          <span>AI responses only (skip my prompts)</span>
+        </label>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Free Instant Export</h2>
+            <span class="badge-free">Unlimited</span>
+          </div>
+          <div class="action-grid">
+            <button id="btn-copy-md" class="btn btn-primary" type="button">Copy Markdown</button>
+            <button id="btn-dl-md" class="btn btn-accent" type="button">Download .md</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Pro Vault Formats</h2>
+            <span id="pro-trial-badge" class="badge-pro">3 free left</span>
+          </div>
+          <div class="pro-stack">
+            <button id="btn-obsidian" class="btn btn-secondary" type="button">
+              Obsidian .md (YAML Frontmatter)
+            </button>
+            <div class="action-grid">
+              <button id="btn-code-only" class="btn btn-secondary" type="button">Code Blocks Only</button>
+              <button id="btn-dl-json" class="btn btn-secondary" type="button">Download JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="status-msg" class="status-msg" role="status"></p>
+      </section>
+
+      <section id="pro-view" class="modal-view hidden">
+        <div class="modal-head">
+          <h2>ChatVault Pro ($19 Lifetime)</h2>
+          <button id="btn-close-pro" class="icon-btn" type="button">✕</button>
+        </div>
+        <p id="pro-reason-msg" class="modal-desc">
+          One-time $19 lifetime license. No subscription. 100% local processing.
+        </p>
+        <ul class="pro-list">
+          <li>Unlimited Obsidian .md exports with YAML frontmatter</li>
+          <li>1-click Code Blocks Only extractor across conversations</li>
+          <li>Structured JSON archive export for pipelines &amp; backups</li>
+        </ul>
+
+        <div id="pro-activate-section">
+          <a id="btn-buy-pro" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
+            Get Lifetime License ($19)
+          </a>
+          <div class="license-box">
+            <input id="license-key-input" type="text" placeholder="Enter license key (e.g. CHAT-...)" />
+            <button id="btn-activate-license" class="btn btn-secondary" type="button">Activate</button>
+          </div>
+        </div>
+
+        <div id="pro-active-section" class="pro-active-box hidden">
+          <div class="pro-active-label">Pro License Active</div>
+          <div id="pro-active-key" class="pro-active-key"></div>
+          <button id="btn-deactivate-license" class="btn btn-danger" type="button">
+            Deactivate on This Browser
+          </button>
+        </div>
+
+        <p id="pro-status-msg" class="status-msg"></p>
+      </section>
+
+      <section id="insights-view" class="modal-view hidden">
+        <div class="modal-head">
+          <h2>Local PM Insights</h2>
+          <button id="btn-close-insights" class="icon-btn" type="button">✕</button>
+        </div>
+        <p class="modal-desc">Stored locally in chrome.storage.local only. Never uploaded.</p>
+        <div id="insights-grid" class="insights-grid"></div>
+        <div class="insights-actions">
+          <button id="btn-reset-insights" class="btn btn-danger" type="button">Reset Stats</button>
+        </div>
+        <pre id="events-log" class="events-log"></pre>
+      </section>
+    </main>
+
+    <script src="lib/markdown.js"></script>
+    <script src="lib/license.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
