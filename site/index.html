@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatVault — Export ChatGPT, Claude &amp; Gemini to Markdown &amp; Obsidian</title>
+    <meta
+      name="description"
+      content="Export ChatGPT, Claude, and Gemini conversations to clean Markdown, Obsidian YAML notes, extracted code blocks, or JSON in one click. 100% local Chrome extension."
+    />
+    <link rel="canonical" href="https://chatvault-site.pages.dev/" />
+    <meta property="og:title" content="ChatVault — Export ChatGPT, Claude & Gemini to Markdown" />
+    <meta
+      property="og:description"
+      content="Turn any ChatGPT, Claude, or Gemini thread into clean Markdown, Obsidian YAML frontmatter notes, code blocks, or JSON. Zero servers, 100% local."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chatvault-site.pages.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "ChatVault",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome, Edge, Brave, Arc",
+            "url": "https://chatvault-site.pages.dev/",
+            "downloadUrl": "https://chromewebstore.google.com/",
+            "installUrl": "https://chromewebstore.google.com/",
+            "description": "Export ChatGPT, Claude, and Gemini chats to clean Markdown, Obsidian YAML notes, code blocks, or JSON in one click. 100% local.",
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "name": "Free"
+              },
+              {
+                "@type": "Offer",
+                "price": "19",
+                "priceCurrency": "USD",
+                "name": "Pro Lifetime"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does ChatVault send my AI conversations to external servers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All HTML-to-Markdown parsing, YAML frontmatter formatting, code block extraction, and JSON serialization run 100% locally inside your browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI chat platforms are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ChatVault works on ChatGPT (chatgpt.com and chat.openai.com), Claude (claude.ai), and Google Gemini (gemini.google.com)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is ChatVault Pro a subscription?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. ChatVault Pro is a $19 one-time lifetime license with zero monthly fees."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="/" class="brand">
+          <span class="brand-badge" aria-hidden="true"></span>
+          <span>ChatVault</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#demo">Live Demo</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-pill">100% Local Processing · Zero Servers · ChatGPT · Claude · Gemini</div>
+        <h1>Export ChatGPT, Claude &amp; Gemini chats to clean Markdown in one click.</h1>
+        <p class="hero-sub">
+          Turn long AI coding and research threads into properly formatted <strong>Markdown</strong>, <strong>Obsidian YAML notes</strong>, extracted <strong>code blocks</strong>, or structured <strong>JSON</strong>—without leaving your browser.
+        </p>
+        <div class="hero-cta-row">
+          <a
+            href="#pricing"
+            class="btn btn-primary"
+            id="hero-cws-cta"
+            >Add to Chrome — Free</a
+          >
+          <a href="#demo" class="btn btn-secondary">Try Live Exporter</a>
+          <a
+            href="https://buy.polar.sh/polar_cl_fcKQWUTjLGLJG0MYIQqnKEGh5pXZXz3Pjmw682mfxUV"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+            id="hero-pro-cta"
+            >Get Pro — $19 Lifetime</a
+          >
+        </div>
+      </section>
+
+      <section id="demo" class="container demo-section">
+        <div class="section-head">
+          <h2>Interactive Live Exporter</h2>
+          <p>Switch platforms and export modes below to inspect the exact output generated by ChatVault's local engine.</p>
+        </div>
+
+        <div class="demo-toolbar">
+          <div class="toolbar-left" role="group" aria-label="AI Platform">
+            <button type="button" class="btn btn-secondary active" data-platform="chatgpt">ChatGPT</button>
+            <button type="button" class="btn btn-secondary" data-platform="claude">Claude</button>
+            <button type="button" class="btn btn-secondary" data-platform="gemini">Gemini</button>
+          </div>
+          <div class="toolbar-right" role="group" aria-label="Export Mode">
+            <button type="button" class="btn btn-secondary active" data-mode="markdown">Markdown</button>
+            <button type="button" class="btn btn-secondary" data-mode="obsidian">Obsidian YAML</button>
+            <button type="button" class="btn btn-secondary" data-mode="code">Code Blocks Only</button>
+            <button type="button" class="btn btn-secondary" data-mode="json">JSON</button>
+          </div>
+        </div>
+
+        <div class="demo-subbar">
+          <label class="peek-wrap">
+            <input type="checkbox" id="demo-assistant-only" />
+            <span>AI responses only (skip user prompts)</span>
+          </label>
+          <div class="subbar-actions">
+            <span class="demo-status" id="demo-status">Ready — ChatGPT thread · Markdown</span>
+            <button type="button" class="btn btn-accent btn-sm" id="demo-copy-btn">Copy Output</button>
+          </div>
+        </div>
+
+        <div class="demo-split">
+          <div class="demo-pane">
+            <div class="pane-head">
+              <span id="demo-source-label">ChatGPT Thread Preview</span>
+              <span class="pane-badge" id="demo-stats-badge">2 messages · 1 code block</span>
+            </div>
+            <div id="demo-thread" class="thread-preview"></div>
+          </div>
+          <div class="demo-pane">
+            <div class="pane-head">
+              <span id="demo-output-label">Exported Markdown</span>
+              <span class="pane-badge" id="demo-filename-badge">go-worker-pool.md</span>
+            </div>
+            <pre id="demo-output" class="output-preview"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="container features-section">
+        <div class="section-head">
+          <h2>Built for Engineers, Researchers &amp; Obsidian Users</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Clean Headings, Lists &amp; Tables</h3>
+            <p>Preserves nested lists, Markdown tables, bold/inline code, links, and language-tagged fenced code blocks across ChatGPT, Claude, and Gemini.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Obsidian YAML Frontmatter</h3>
+            <p>Prepends structured <code>title</code>, <code>source</code>, <code>url</code>, <code>exported_at</code>, <code>messages</code>, and <code>tags</code> metadata ready to drop straight into your vault.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Extract Code Blocks Only</h3>
+            <p>Pull every fenced snippet out of a long debugging conversation into a single clean Markdown reference without conversational clutter.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Zero Telemetry &amp; Minimal Permissions</h3>
+            <p>Uses on-demand <code>activeTab</code> + <code>scripting</code> only when you click the icon. Your prompts and outputs never leave your machine.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="pricing" class="container pricing-section">
+        <div class="section-head">
+          <h2>Simple Lifetime Pricing — No Subscription Fatigue</h2>
+          <p>Export standard Markdown free forever. Unlock Pro Vault Formats once with no monthly fees.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Free</div>
+            <div class="price-amt">$0 <span>forever</span></div>
+            <ul>
+              <li>Unlimited 1-click Copy Markdown</li>
+              <li>Unlimited Download <code>.md</code> across ChatGPT, Claude &amp; Gemini</li>
+              <li>AI responses only filter toggle</li>
+              <li>3 free Pro Vault Format trial exports</li>
+            </ul>
+            <a
+              href="#demo"
+              class="btn btn-secondary"
+              id="pricing-cws-cta"
+              >Try Free Features</a
+            >
+          </div>
+          <div class="price-card price-card-pro">
+            <div class="price-tier">Pro Lifetime</div>
+            <div class="price-amt">$19 <span>one-time</span></div>
+            <ul>
+              <li>Unlimited Obsidian <code>.md</code> with YAML frontmatter</li>
+              <li>Unlimited Extract Code Blocks Only exports</li>
+              <li>Unlimited Structured JSON archives</li>
+              <li>Activate on up to 5 browsers · instant key delivery</li>
+            </ul>
+            <a
+              href="https://buy.polar.sh/polar_cl_fcKQWUTjLGLJG0MYIQqnKEGh5pXZXz3Pjmw682mfxUV"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent"
+              id="pricing-pro-cta"
+              data-checkout-url="https://buy.polar.sh/polar_cl_fcKQWUTjLGLJG0MYIQqnKEGh5pXZXz3Pjmw682mfxUV"
+              >Get Pro Lifetime — $19</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="container faq-section">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Does ChatVault upload my conversations to any server?</summary>
+            <p>Never. All DOM extraction and Markdown/YAML/JSON formatting run 100% locally in your browser. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+          </details>
+          <details>
+            <summary>How does Pro license activation work without an account?</summary>
+            <p>After your one-time $19 checkout on Polar.sh, you immediately receive a <code>CHAT-...</code> license key. Paste it inside the extension popup to unlock Pro locally.</p>
+          </details>
+          <details>
+            <summary>Can I export only the assistant's answers without my prompts?</summary>
+            <p>Yes. Check "AI responses only" in the popup or live demo to omit your prompt turns from any export format.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <span>© 2026 ChatVault · Otium Labs · Support: <a href="mailto:otiumlabs.dev@gmail.com">otiumlabs.dev@gmail.com</a></span>
+      <a href="/privacy.html">Privacy Policy</a>
+    </footer>
+
+    <script src="/markdown.js"></script>
+    <script src="/demo.js"></script>
+  </body>
+</html>

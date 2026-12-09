@@ -4,7 +4,7 @@
 ChatVault — Export ChatGPT, Claude & Gemini to Markdown
 
 ## Summary (<= 132 chars)
-Export ChatGPT, Claude, and Gemini conversations to clean Markdown, Obsidian YAML notes, code blocks, or JSON in one click. 100% local.
+Export ChatGPT, Claude, and Gemini chats to clean Markdown, Obsidian YAML notes, code blocks, or JSON in one click. 100% local.
 
 ## Category
 Tools (`ツール`) / Productivity

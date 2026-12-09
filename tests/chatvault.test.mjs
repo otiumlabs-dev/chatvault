@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import "../extension/lib/markdown.js";
 import "../extension/lib/license.js";
 
@@ -203,4 +205,11 @@ test("license helper enforces 3 free Pro trials and handles Polar activation/val
   const res = await license.activateLicense("CHAT-1234", { fetchImpl: mockFetch });
   assert.equal(res.ok, true);
   assert.equal(res.license.activationId, "act_1");
+});
+
+test("manifest description satisfies 132-char CWS limit and Polar checkout URL is configured", () => {
+  const manifestPath = path.resolve(import.meta.dirname, "../extension/manifest.json");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  assert.ok(manifest.description.length > 0 && manifest.description.length <= 132);
+  assert.ok(license.CHECKOUT_URL.startsWith("https://buy.polar.sh/"));
 });
