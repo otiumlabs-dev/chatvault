@@ -4,7 +4,9 @@ import zlib from "node:zlib";
 
 const rootDir = path.resolve(import.meta.dirname, "..");
 const iconsDir = path.join(rootDir, "extension", "icons");
+const storeDir = path.join(rootDir, "store-assets");
 fs.mkdirSync(iconsDir, { recursive: true });
+fs.mkdirSync(storeDir, { recursive: true });
 
 // Precompute CRC32 table for PNG chunks
 const crcTable = new Uint32Array(256);
@@ -140,3 +142,8 @@ for (const size of [16, 32, 48, 128]) {
   fs.writeFileSync(outPath, png);
   console.log(`Generated ${outPath} (${png.length} bytes)`);
 }
+
+const edgeLogoPng = renderIcon(300);
+const edgeLogoPath = path.join(storeDir, "edge-logo-300x300.png");
+fs.writeFileSync(edgeLogoPath, edgeLogoPng);
+console.log(`Generated ${edgeLogoPath} (${edgeLogoPng.length} bytes)`);
