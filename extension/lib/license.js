@@ -42,7 +42,7 @@
     const key = normalizeKey(rawKey);
     const orgId = opts.orgId || POLAR_ORG_ID;
     const fetchImpl = opts.fetchImpl || globalScope.fetch;
-    const label = opts.label || "ChatVault Chrome Extension";
+    const label = opts.label || "ChatVault Browser Extension";
 
     if (!key) return { ok: false, error: "Please enter a valid license key." };
     if (!orgId) return { ok: false, error: "Missing organization identifier." };
