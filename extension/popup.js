@@ -139,12 +139,20 @@
       { label: "Obsidian Exports", val: insightsState.byMode.obsidian || 0 },
       { label: "Markdown Exports", val: insightsState.byMode.markdown || 0 }
     ];
-    els.insightsGrid.innerHTML = cards
-      .map(
-        (c) =>
-          `<div class="stat-card"><span class="stat-val">${c.val}</span><span class="stat-label">${c.label}</span></div>`
-      )
-      .join("");
+    const frag = document.createDocumentFragment();
+    for (const c of cards) {
+      const card = document.createElement("div");
+      card.className = "stat-card";
+      const valSpan = document.createElement("span");
+      valSpan.className = "stat-val";
+      valSpan.textContent = String(c.val);
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "stat-label";
+      labelSpan.textContent = String(c.label);
+      card.append(valSpan, labelSpan);
+      frag.append(card);
+    }
+    els.insightsGrid.replaceChildren(frag);
     els.eventsLog.textContent = JSON.stringify(
       {
         byPlatform: insightsState.byPlatform,
