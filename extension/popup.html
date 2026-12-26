@@ -61,6 +61,9 @@
             <span id="pro-trial-badge" class="badge-pro">3 free left</span>
           </div>
           <div class="pro-stack">
+            <button id="btn-obsidian-direct" class="btn btn-accent" type="button">
+              Send Directly to Obsidian App
+            </button>
             <button id="btn-obsidian" class="btn btn-secondary" type="button">
               Obsidian .md (YAML Frontmatter)
             </button>
@@ -72,17 +75,22 @@
         </div>
 
         <p id="status-msg" class="status-msg" role="status"></p>
+        <div id="review-nudge" class="review-nudge hidden">
+          <a href="https://chromewebstore.google.com/detail/ocjlkmckkngaiolnjoohndhcncbnlgmc/reviews" target="_blank" rel="noopener noreferrer">Enjoying ChatVault? ★ Leave a quick CWS review</a>
+          <button id="btn-dismiss-review" type="button" class="icon-btn" title="Dismiss">✕</button>
+        </div>
       </section>
 
       <section id="pro-view" class="modal-view hidden">
         <div class="modal-head">
-          <h2>ChatVault Pro ($19 Lifetime)</h2>
+          <h2>ChatVault Pro — $9 Early-Bird</h2>
           <button id="btn-close-pro" class="icon-btn" type="button">✕</button>
         </div>
         <p id="pro-reason-msg" class="modal-desc">
-          One-time $19 lifetime license. No subscription. 100% local processing.
+          First 20 users: $9 one-time (Reg. $19 · Code: EARLY9). No subscription. 100% local.
         </p>
         <ul class="pro-list">
+          <li>1-click Send Directly to Obsidian App (<code>obsidian://new</code>)</li>
           <li>Unlimited Obsidian .md exports with YAML frontmatter</li>
           <li>1-click Code Blocks Only extractor across conversations</li>
           <li>Structured JSON archive export for pipelines &amp; backups</li>
@@ -90,7 +98,7 @@
 
         <div id="pro-activate-section">
           <a id="btn-buy-pro" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
-            Get Lifetime License ($19)
+            Claim $9 Early-Bird (Reg. $19)
           </a>
           <div class="license-box">
             <input id="license-key-input" type="text" placeholder="Enter license key (e.g. CHAT-...)" />

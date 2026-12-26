@@ -180,6 +180,22 @@
       .join("");
   }
 
+  function isVisuallyHidden(node) {
+    if (!node || node.nodeType !== 1) return false;
+    const cls = `${getAttribute(node, "class")} ${String(node.className || "")}`;
+    if (/(?:^|\s)(?:visually-hidden|cdk-visually-hidden|sr-only)(?:\s|$)/i.test(cls)) {
+      return true;
+    }
+    const tag = getTagName(node);
+    if (/^h[1-6]$/.test(tag) || tag === "span") {
+      const txt = getTextContent(node).trim();
+      if (/^(あなたのプロンプト|Your prompt|You said)\s*:?$/i.test(txt)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function convertNode(node, ctx = { depth: 0, inline: false }) {
     if (!node) return "";
     if (node.nodeType === 3) {
@@ -191,6 +207,10 @@
     const tag = getTagName(node);
     if (!tag && node.nodeType === 11) {
       return convertChildren(node, ctx);
+    }
+
+    if (isVisuallyHidden(node)) {
+      return "";
     }
 
     // Ignore purely UI chrome inside chat messages
@@ -448,6 +468,25 @@
     return `"${String(val || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
   }
 
+  function cleanSourceUrl(rawUrl) {
+    const raw = String(rawUrl || "").trim();
+    if (!raw) return "";
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        return raw;
+      }
+      for (const key of Array.from(parsed.searchParams.keys())) {
+        if (/^(utm_[a-z0-9_]+|fbclid|gclid|mc_cid|mc_eid)$/i.test(key)) {
+          parsed.searchParams.delete(key);
+        }
+      }
+      return parsed.toString();
+    } catch {
+      return raw;
+    }
+  }
+
   function formatExport(conversation, options = {}) {
     const {
       title = "AI Conversation",
@@ -457,6 +496,7 @@
       messages = []
     } = conversation || {};
 
+    const cleanUrl = cleanSourceUrl(url);
     const mode = options.mode || "markdown";
     const assistantOnly = Boolean(options.assistantOnly);
     const filtered = assistantOnly
@@ -472,7 +512,7 @@
           title,
           platform,
           platformLabel,
-          url,
+          url: cleanUrl,
           exportedAt,
           assistantOnly,
           messageCount: filtered.length,
@@ -516,7 +556,7 @@
         "---",
         `title: ${escapeYamlString(title)}`,
         `source: ${platformLabel}`,
-        url ? `url: ${escapeYamlString(url)}` : null,
+        cleanUrl ? `url: ${escapeYamlString(cleanUrl)}` : null,
         `exported_at: ${exportedAt}`,
         `messages: ${filtered.length}`,
         "tags:",
@@ -530,8 +570,29 @@
       return `${frontmatter}\n\n# ${title}\n\n${bodySections.join("\n\n---\n\n")}\n`;
     }
 
-    const metaLine = url ? `> Source: ${platformLabel} (${url})` : `> Source: ${platformLabel}`;
+    const metaLine = cleanUrl ? `> Source: ${platformLabel} (${cleanUrl})` : `> Source: ${platformLabel}`;
     return `# ${title}\n\n${metaLine}\n\n${bodySections.join("\n\n---\n\n")}\n`;
+  }
+
+  function buildObsidianUri(conversation, options = {}) {
+    const content = formatExport(conversation, { ...options, mode: "obsidian" });
+    const noteName = sanitizeFilename(conversation?.title, "md").replace(/\.md$/i, "");
+    const encodedName = encodeURIComponent(noteName);
+    const uri = `obsidian://new?name=${encodedName}&content=${encodeURIComponent(content)}`;
+    if (uri.length > 32000) {
+      return {
+        uri: `obsidian://new?name=${encodedName}&clipboard=true`,
+        content,
+        useClipboardFallback: true,
+        noteName
+      };
+    }
+    return {
+      uri,
+      content,
+      useClipboardFallback: false,
+      noteName
+    };
   }
 
   const api = {
@@ -541,7 +602,9 @@
     extractCodeBlocksFromMarkdown,
     extractMessagesFromDocument,
     sanitizeFilename,
-    formatExport
+    cleanSourceUrl,
+    formatExport,
+    buildObsidianUri
   };
 
   if (typeof module !== "undefined" && module.exports) {

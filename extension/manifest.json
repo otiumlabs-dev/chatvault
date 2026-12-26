@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ChatVault — Export ChatGPT, Claude & Gemini to Markdown",
   "short_name": "ChatVault",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Export ChatGPT, Claude, and Gemini chats to clean Markdown, Obsidian YAML notes, code blocks, or JSON in one click. 100% local.",
   "icons": {
     "16": "icons/icon-16.png",

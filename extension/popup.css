@@ -360,3 +360,29 @@ body {
   overflow: auto;
   margin: 0;
 }
+
+.review-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.review-nudge a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.review-nudge .icon-btn {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+  flex-shrink: 0;
+}

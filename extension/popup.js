@@ -4,6 +4,7 @@
   const LICENSE_KEY = "chatvault_license_v1";
   const USAGE_KEY = "chatvault_usage_v1";
   const INSIGHTS_KEY = "chatvault_insights_v1";
+  const REVIEW_DISMISSED_KEY = "chatvault_review_dismissed_v1";
 
   const md = window.ChatVaultMarkdown;
   const licenseApi = window.ChatVaultLicense;
@@ -12,6 +13,7 @@
   let extracted = null;
   let licenseState = null;
   let usageState = { proTrialsUsed: 0 };
+  let reviewDismissed = false;
   let insightsState = {
     totalExports: 0,
     byPlatform: {},
@@ -32,10 +34,13 @@
     proTrialBadge: document.getElementById("pro-trial-badge"),
     btnCopyMd: document.getElementById("btn-copy-md"),
     btnDlMd: document.getElementById("btn-dl-md"),
+    btnObsidianDirect: document.getElementById("btn-obsidian-direct"),
     btnObsidian: document.getElementById("btn-obsidian"),
     btnCodeOnly: document.getElementById("btn-code-only"),
     btnDlJson: document.getElementById("btn-dl-json"),
     statusMsg: document.getElementById("status-msg"),
+    reviewNudge: document.getElementById("review-nudge"),
+    btnDismissReview: document.getElementById("btn-dismiss-review"),
     btnProPill: document.getElementById("btn-pro-pill"),
     btnClosePro: document.getElementById("btn-close-pro"),
     proReasonMsg: document.getElementById("pro-reason-msg"),
@@ -92,23 +97,30 @@
 
     if (licenseApi.CHECKOUT_URL) {
       els.btnBuyPro.href = licenseApi.CHECKOUT_URL;
-      els.btnBuyPro.textContent = "Get Lifetime License ($19)";
+      els.btnBuyPro.textContent = "Claim $9 Early-Bird (Reg. $19)";
       els.btnBuyPro.classList.remove("hidden");
     } else {
       els.btnBuyPro.href = "#";
-      els.btnBuyPro.textContent = "Pro Checkout Opening Soon ($19)";
+      els.btnBuyPro.textContent = "Pro Checkout Opening Soon ($9 Early-Bird)";
     }
+  }
+
+  function renderReviewNudge() {
+    if (!els.reviewNudge) return;
+    const shouldShow = !reviewDismissed && (insightsState.totalExports || 0) >= 2;
+    els.reviewNudge.classList.toggle("hidden", !shouldShow);
   }
 
   function setExportButtonsEnabled(enabled) {
     [
       els.btnCopyMd,
       els.btnDlMd,
+      els.btnObsidianDirect,
       els.btnObsidian,
       els.btnCodeOnly,
       els.btnDlJson
     ].forEach((btn) => {
-      btn.disabled = !enabled;
+      if (btn) btn.disabled = !enabled;
     });
   }
 
@@ -166,7 +178,7 @@
 
   function openProModal(reason) {
     els.proReasonMsg.textContent =
-      reason || "One-time $19 lifetime license. No subscription. Instant unlock.";
+      reason || "First 20 users: $9 one-time (Reg. $19 · Code: EARLY9). No subscription. Instant unlock.";
     setProStatus("");
     renderProState();
     showView("pro");
@@ -235,7 +247,8 @@
       return;
     }
 
-    const isProMode = mode === "obsidian" || mode === "code" || mode === "json";
+    const isProMode =
+      mode === "obsidian" || mode === "obsidian-direct" || mode === "code" || mode === "json";
     if (isProMode) {
       const check = licenseApi.canUseProExport(isPro(), usageState.proTrialsUsed);
       if (!check.allowed) {
@@ -249,6 +262,28 @@
         await chrome.storage.local.set({ [USAGE_KEY]: usageState });
         renderProState();
       }
+    }
+
+    if (mode === "obsidian-direct") {
+      const built = md.buildObsidianUri(extracted, {
+        assistantOnly: els.assistantOnly.checked
+      });
+      await navigator.clipboard.writeText(built.content).catch(() => {});
+      await chrome.tabs.create({ url: built.uri });
+      setStatus(
+        built.useClipboardFallback
+          ? "Copied to clipboard & opening Obsidian..."
+          : "Opening note directly in Obsidian..."
+      );
+      await recordInsight("export", {
+        platform: extracted.platform,
+        mode,
+        actionType,
+        messages: extracted.messageCount,
+        clipboardFallback: built.useClipboardFallback
+      });
+      renderReviewNudge();
+      return;
     }
 
     const output = md.formatExport(extracted, {
@@ -275,14 +310,22 @@
       actionType,
       messages: extracted.messageCount
     });
+    renderReviewNudge();
   }
 
   function wireEvents() {
     els.btnCopyMd.addEventListener("click", () => handleExport("markdown", "copy"));
     els.btnDlMd.addEventListener("click", () => handleExport("markdown", "download"));
+    els.btnObsidianDirect?.addEventListener("click", () => handleExport("obsidian-direct", "uri"));
     els.btnObsidian.addEventListener("click", () => handleExport("obsidian", "download"));
     els.btnCodeOnly.addEventListener("click", () => handleExport("code", "download"));
     els.btnDlJson.addEventListener("click", () => handleExport("json", "download"));
+
+    els.btnDismissReview?.addEventListener("click", async () => {
+      reviewDismissed = true;
+      await chrome.storage.local.set({ [REVIEW_DISMISSED_KEY]: true });
+      renderReviewNudge();
+    });
 
     els.btnProPill.addEventListener("click", () => openProModal());
     els.btnClosePro.addEventListener("click", () => showView("main"));
@@ -339,12 +382,19 @@
   }
 
   async function init() {
-    const stored = await chrome.storage.local.get([LICENSE_KEY, USAGE_KEY, INSIGHTS_KEY]);
+    const stored = await chrome.storage.local.get([
+      LICENSE_KEY,
+      USAGE_KEY,
+      INSIGHTS_KEY,
+      REVIEW_DISMISSED_KEY
+    ]);
     licenseState = stored[LICENSE_KEY] || null;
     usageState = stored[USAGE_KEY] || { proTrialsUsed: 0 };
     insightsState = stored[INSIGHTS_KEY] || insightsState;
+    reviewDismissed = Boolean(stored[REVIEW_DISMISSED_KEY]);
 
     renderProState();
+    renderReviewNudge();
     wireEvents();
 
     const tabs = await chrome.tabs.query({ active: true, currentWindow: true });

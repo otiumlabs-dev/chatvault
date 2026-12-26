@@ -213,3 +213,59 @@ test("manifest description satisfies 132-char CWS limit and Polar checkout URL i
   assert.ok(manifest.description.length > 0 && manifest.description.length <= 132);
   assert.ok(license.CHECKOUT_URL.startsWith("https://buy.polar.sh/"));
 });
+
+test("htmlToMarkdown omits visually-hidden screen-reader labels from Gemini user prompts", () => {
+  const promptDom = el("div", { class: "query-text" }, [
+    el("h5", { class: "cdk-visually-hidden" }, [textNode("あなたのプロンプト")]),
+    el("span", { class: "sr-only" }, [textNode("You said:")]),
+    el("h5", {}, [textNode("Your prompt")]),
+    el("p", {}, [textNode("Explain Go channels simply.")])
+  ]);
+  const out = md.htmlToMarkdown(promptDom);
+  assert.equal(out, "Explain Go channels simply.");
+  assert.doesNotMatch(out, /あなたのプロンプト/);
+  assert.doesNotMatch(out, /You said/);
+  assert.doesNotMatch(out, /Your prompt/);
+});
+
+test("cleanSourceUrl strips tracking parameters while preserving non-tracking params", () => {
+  const cleaned = md.cleanSourceUrl(
+    "https://gemini.google.com/app/abc123?utm_source=google&utm_medium=cpc&fbclid=xyz&gclid=111&tab=2"
+  );
+  assert.equal(cleaned, "https://gemini.google.com/app/abc123?tab=2");
+
+  const conv = {
+    title: "Clean URL Test",
+    platform: "gemini",
+    url: "https://gemini.google.com/app/abc123?utm_source=share&utm_campaign=x",
+    exportedAt: "2026-12-26T10:00:00.000Z",
+    messages: [{ role: "assistant", markdown: "Hello", codeBlocks: [] }]
+  };
+  assert.doesNotMatch(md.formatExport(conv, { mode: "obsidian" }), /utm_/);
+  assert.doesNotMatch(md.formatExport(conv, { mode: "markdown" }), /utm_/);
+  assert.doesNotMatch(md.formatExport(conv, { mode: "json" }), /utm_/);
+});
+
+test("buildObsidianUri creates obsidian://new URI and falls back to clipboard when >32KB", () => {
+  const small = md.buildObsidianUri({
+    title: "Go Channels Note",
+    platform: "chatgpt",
+    url: "https://chatgpt.com/c/123?utm_source=test",
+    exportedAt: "2026-12-26T10:00:00.000Z",
+    messages: [{ role: "assistant", markdown: "Channel summary", codeBlocks: [] }]
+  });
+  assert.equal(small.useClipboardFallback, false);
+  assert.ok(small.uri.startsWith("obsidian://new?name=Go-Channels-Note&content="));
+  assert.doesNotMatch(decodeURIComponent(small.uri), /utm_source/);
+
+  const huge = md.buildObsidianUri({
+    title: "Huge Thread",
+    platform: "claude",
+    url: "https://claude.ai/chat/999",
+    exportedAt: "2026-12-26T10:00:00.000Z",
+    messages: [{ role: "assistant", markdown: "x".repeat(40000), codeBlocks: [] }]
+  });
+  assert.equal(huge.useClipboardFallback, true);
+  assert.equal(huge.uri, "obsidian://new?name=Huge-Thread&clipboard=true");
+  assert.ok(huge.content.length > 40000);
+});

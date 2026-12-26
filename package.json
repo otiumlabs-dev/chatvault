@@ -1,6 +1,6 @@
 {
   "name": "chatvault",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "ChatVault — Export ChatGPT, Claude, and Gemini conversations to clean Markdown, Obsidian YAML notes, code blocks, or JSON.",
   "type": "module",
