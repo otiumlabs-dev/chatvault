@@ -5,7 +5,7 @@
 ## 1. Microsoft Edge Add-ons (`https://partner.microsoft.com/dashboard/microsoftedge`)
 
 ### Package & Graphic Assets
-- **Extension Package (`.zip`)**: `/Users/nag-ryo/my-project/chatvault/dist/chatvault-edge-v1.0.0.zip`
+- **Extension Package (`.zip`)**: `/Users/nag-ryo/my-project/chatvault/dist/chatvault-edge-v1.0.1.zip`
 - **Extension Logo (`300x300` PNG, Required)**: `/Users/nag-ryo/my-project/chatvault/store-assets/edge-logo-300x300.png`
 - **Screenshots (`1280x800` PNG)**:
   - `/Users/nag-ryo/my-project/chatvault/store-assets/screenshot-1-hero.png`
@@ -35,7 +35,8 @@ FREE FEATURES (UNLIMITED):
 • AI Responses Only Filter: Toggle off your own prompts when you only want the assistant's answers and documentation.
 • 100% Local Processing: Your chats never leave your browser.
 
-PRO VAULT FORMATS (3 FREE TRIALS, $19 LIFETIME):
+PRO VAULT FORMATS (3 FREE TRIALS, $19 LIFETIME — EARLY-BIRD $9 WITH CODE EARLY9):
+• 1-Click Send to Obsidian App (`obsidian://new`): Open exported notes directly in Obsidian (with automatic clipboard fallback for >32KB threads).
 • Obsidian .md (YAML Frontmatter): Automatically prepends `title`, `source`, `url`, `exported_at`, `messages`, and `tags` YAML frontmatter for instant filing into Obsidian, Notion, or Logseq.
 • Extract Code Blocks Only: Pull every code snippet from a long debugging session into one clean Markdown file with language fences.
 • Structured JSON Archive: Export clean JSON payloads for backups, scripts, or personal knowledge bases.
@@ -58,7 +59,7 @@ SUPPORTED PLATFORMS:
 ## 2. Firefox Add-ons / AMO (`https://addons.mozilla.org/developers/`)
 
 ### Package & Graphic Assets
-- **Add-on Package (`.zip`)**: `/Users/nag-ryo/my-project/chatvault/dist/chatvault-firefox-v1.0.0.zip`
+- **Add-on Package (`.zip`)**: `/Users/nag-ryo/my-project/chatvault/dist/chatvault-firefox-v1.0.1.zip`
 - **Screenshots (`1280x800` PNG)**:
   - `/Users/nag-ryo/my-project/chatvault/store-assets/screenshot-1-hero.png`
   - `/Users/nag-ryo/my-project/chatvault/store-assets/screenshot-2-obsidian.png`
@@ -87,7 +88,8 @@ FREE FEATURES (UNLIMITED):
 • AI Responses Only Filter: Exclude your own prompts when archiving documentation or code answers.
 • 100% Local Processing: Zero external servers, zero telemetry, zero login required.
 
-PRO VAULT FORMATS (3 FREE TRIALS, $19 LIFETIME):
+PRO VAULT FORMATS (3 FREE TRIALS, $19 LIFETIME — EARLY-BIRD $9 WITH CODE EARLY9):
+• 1-Click Send to Obsidian App (`obsidian://new`): Open exported notes directly in Obsidian (with automatic clipboard fallback for >32KB threads).
 • Obsidian .md (YAML Frontmatter): Prepends `title`, `source`, `url`, `exported_at`, `messages`, and `tags` YAML frontmatter ready for your Obsidian vault.
 • Extract Code Blocks Only: Collect every fenced code snippet from long sessions into one clean file.
 • Structured JSON Archive: Export clean JSON payloads for backups or local scripts.
